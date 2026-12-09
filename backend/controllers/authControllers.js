@@ -1,44 +1,61 @@
 import User from "../models/userModel.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+dotenv.config();
 
 export async function register(req, res) {
-  const { name, email, password } = req.body;
+  const { name, email, password } = req.body || {};
+  if (!name?.trim() || !email?.trim() || !password) {
+    return res.status(400).json({ message: "Name, email, and password are required" });
+  }
   try {
-    const userExist = await User.findOne({ email });
-    if (userExist)
+    const normalizedEmail = email.trim().toLowerCase();
+    const userExist = await User.findOne({ email: normalizedEmail });
+    if (userExist) {
       return res.status(400).json({ message: "User already exists" });
+    }
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = await User.create({
-      name,
-      email,
+      name: name.trim(),
+      email: normalizedEmail,
       password: hashedPassword,
     });
-    return res.status(200).json({ message: "User created succesfully" });
-  } catch (error) {
-    res.status(500).json({ message: "Server error" });
+    return res.status(201).json({
+      message: "User created successfully",
+      user: { id: newUser._id, name: newUser.name, email: newUser.email },
+    });
+  } catch {
+    return res.status(500).json({ message: "Server error" });
   }
 }
-const JWT_SECRET = "mySuperSecretKey123!";
 
 export async function login(req, res) {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
+  if (!email?.trim() || !password) {
+    return res.status(400).json({ message: "Email and password are required" });
+  }
+  const secret = process.env.JWT_SECRET || process.env.KEY_SECRET;
+  if (!secret) {
+    return res.status(500).json({ message: "Authentication secret not configured" });
+  }
   try {
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
     if (!user) return res.status(404).json({ message: "User not found" });
 
     const checkPassword = await bcrypt.compare(password, user.password);
-    if (!checkPassword)
+    if (!checkPassword) {
       return res.status(400).json({ message: "Invalid password" });
+    }
 
-    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: "1d" });
+    const token = jwt.sign({ id: user._id }, secret, { expiresIn: "1d" });
 
-    res.json({
+    return res.status(200).json({
       token,
       user: { id: user._id, name: user.name, email: user.email },
     });
-  } catch (error) {
-    res.status(500).json({ message: "Error in login controller" });
+  } catch {
+    return res.status(500).json({ message: "Error in login controller" });
   }
 }

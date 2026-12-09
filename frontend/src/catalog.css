@@ -1,0 +1,190 @@
+.wine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+
+.wine-card { position: relative; min-width: 0; }
+.wine-card-link { display: block; color: var(--ink); text-decoration: none; }
+.wine-card-photo,
+.wine-detail-photo {
+  overflow: hidden;
+  background: #eee9dd;
+}
+.wine-card-photo { aspect-ratio: 1; }
+.wine-card-photo img,
+.wine-detail-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wine-card-photo img { transition: transform 250ms ease; }
+@media (hover: hover) {
+  .wine-card-link:hover .wine-card-photo img { transform: scale(1.025); }
+  .wine-card-link:hover h3 { color: var(--wine); }
+}
+.wine-card-details { padding: 1.05rem 0 0; }
+.wine-card-style {
+  margin: 0;
+  color: var(--muted);
+  font: 600 .65rem/1.4 Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.wine-card-style span { padding-inline: .12rem; }
+.wine-card h3 {
+  margin: .38rem 0 .35rem;
+  font: 400 clamp(1.45rem, 2vw, 1.9rem)/1.12 var(--display);
+}
+.wine-card-bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+  color: var(--muted);
+  font-size: .87rem;
+}
+.wine-card-bottom strong { color: var(--wine); font-size: 1rem; font-weight: 600; }
+.wine-heart {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(250, 247, 239, .82);
+  color: var(--ink);
+  cursor: pointer;
+}
+.wine-heart svg, .wine-save svg { width: 1.2rem; height: 1.2rem; stroke-width: 1.5; }
+.wine-heart:hover, .wine-save:hover, .is-saved { color: var(--wine); }
+.wine-heart.is-saved svg, .wine-save.is-saved svg { fill: currentColor; }
+
+.catalog-heading { margin-bottom: 2.3rem; }
+.catalog-heading h1, .wine-detail h1, .wine-empty h1 {
+  margin: .5rem 0;
+  font: 400 clamp(3.1rem, 5.7vw, 5.5rem)/1.04 var(--display);
+}
+.catalog-heading > p:last-child, .wine-origin { color: var(--muted); }
+.catalog-tools, .catalog-results, .catalog-results-count, .catalog-sort {
+  display: flex;
+  align-items: center;
+}
+.catalog-tools, .catalog-results { justify-content: space-between; gap: 1rem; }
+.catalog-tools { flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 1.1rem; }
+.catalog-styles { display: flex; flex-wrap: wrap; gap: .4rem; }
+.catalog-styles button, .catalog-search {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 2px;
+}
+.catalog-styles button { padding: .58rem .95rem; color: var(--ink); cursor: pointer; font-size: .85rem; }
+.catalog-styles button[aria-pressed="true"] { color: var(--paper); background: var(--wine); border-color: var(--wine); }
+.catalog-search {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+  padding: .55rem .8rem;
+  color: var(--muted);
+}
+.catalog-search:focus-within { outline: 2px solid var(--wine); outline-offset: 2px; }
+.catalog-search svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.catalog-search input { color: var(--ink); background: transparent; border: 0; outline: 0; width: 12rem; max-width: 100%; font-size: .9rem; }
+.catalog-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.catalog-search-clear { display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted); }
+.catalog-search-clear:hover { color: var(--wine); }
+.catalog-search-clear svg { width: .95rem; height: .95rem; }
+.catalog-results { margin: 1.1rem 0 1.4rem; font-size: .84rem; color: var(--muted); flex-wrap: wrap; }
+.catalog-results-count { flex-wrap: wrap; gap: .35rem .9rem; }
+.catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
+.catalog-results-count button, .wine-back, .wine-save {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--wine);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.catalog-results-count button { font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; }
+.catalog-results-count svg, .catalog-sort svg { width: .85rem; height: .85rem; }
+.catalog-sort { flex-shrink: 0; position: relative; gap: .4rem; }
+.catalog-sort select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding: .35rem 1.5rem .35rem .3rem;
+}
+.catalog-sort svg { position: absolute; right: 0; pointer-events: none; }
+.wine-empty { padding-block: clamp(3rem, 10vw, 8rem); text-align: center; }
+.wine-empty h2, .wine-related h2 { margin: 0; font: 400 clamp(2.4rem, 4vw, 3.6rem)/1.1 var(--display); }
+.wine-empty p { margin: .9rem 0 1.5rem; color: var(--muted); }
+
+.wine-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: 1.4rem;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.wine-breadcrumb a { color: var(--wine); }
+.wine-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wine-breadcrumb span[aria-current="page"] { color: var(--ink); }
+.wine-back { font-size: .85rem; text-decoration: none; margin-bottom: 1.4rem; }
+.wine-back svg, .wine-buy .button svg { width: 1rem; height: 1rem; }
+.wine-in-cart { margin: .75rem 0 0; font-size: .88rem; color: var(--muted); }
+.wine-in-cart a { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
+.wine-detail-main { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 6vw, 6.5rem); }
+.wine-detail-photo { aspect-ratio: .87; }
+.wine-detail-copy { padding-block: .7rem; }
+.wine-detail h1 { font-size: clamp(3rem, 5vw, 5rem); }
+.wine-origin { margin: .7rem 0 0; }
+.wine-detail-price { font-size: 1.6rem; color: var(--wine); margin: 1.4rem 0 .8rem; }
+.wine-detail-price span { font-size: .8rem; color: var(--muted); }
+.wine-description, .wine-facts dd { color: var(--muted); line-height: 1.65; }
+.wine-buy { display: flex; flex-wrap: wrap; align-items: stretch; gap: .8rem; margin-top: 1.6rem; }
+.wine-quantity { display: inline-flex; align-items: center; border: 1px solid var(--line); }
+.wine-quantity button { width: 2.5rem; height: 2.85rem; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.wine-quantity button:disabled { opacity: .35; cursor: default; }
+.wine-quantity svg { width: 1rem; height: 1rem; }
+.wine-quantity output { min-width: 1.6rem; text-align: center; }
+.wine-buy .button { flex: 1; justify-content: center; gap: .8rem; }
+.wine-save { margin: .75rem 0 1rem; padding-block: .55rem; font-size: .86rem; }
+.wine-facts { margin: 0; }
+.wine-facts div { display: grid; grid-template-columns: 6.4rem 1fr; gap: .5rem; padding: .83rem 0; border-top: 1px solid var(--line); font-size: .88rem; }
+.wine-facts dt { font-weight: 600; }
+.wine-facts dd { margin: 0; }
+.wine-related { margin-top: clamp(3rem, 6vw, 6rem); }
+.wine-related h2 { margin-bottom: 1.6rem; }
+
+@media (max-width: 760px) {
+  .wine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+  .wine-detail-main { grid-template-columns: 1fr; gap: 1.5rem; }
+  .wine-detail-photo { aspect-ratio: 1; }
+  .catalog-tools { align-items: stretch; }
+}
+@media (max-width: 520px) {
+  .wine-card-photo { aspect-ratio: .85; }
+  .wine-card h3 { font-size: 1.4rem; }
+  .wine-card-bottom { align-items: start; flex-direction: column; gap: .35rem; }
+  .wine-heart { top: .35rem; right: .35rem; width: 2.1rem; height: 2.1rem; }
+  .catalog-search { width: 100%; }
+  .catalog-search input { width: 100%; }
+  .catalog-styles { gap: .35rem; }
+  .catalog-styles button { padding: .5rem .65rem; }
+  .catalog-heading { margin-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wine-card-photo img { transition: none; }
+}
